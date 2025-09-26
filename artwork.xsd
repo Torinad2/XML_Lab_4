@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+   New Perspectives on XML
+   Tutorial 3
+   Tutorial Case 1
+
+   The Winterburg Museum XML Schema
+   Author: Nikita Baiborodov
+   Date: 09/24/2025
+
+   Filename:          artwork.xsd
+   Supporting Files:  artwork.xml
+-->
+
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+    <!-- Define the basic child elements for each Artwork. Each is a simple string type. -->
+    <xs:element name="Title" type="xs:string"/>
+    <xs:element name="Media" type="xs:string"/>
+    <xs:element name="Description" type="xs:string"/>
+    <xs:element name="Created" type="xs:string"/>
+    <xs:element name="Display" type="xs:string"/>
+
+    <!-- Define the Artwork element. Contains a sequence of five required child elements:
+         Title, Media, Description, Created, and Display. -->
+    <xs:element name="Artwork">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="Title"/>
+                <xs:element ref="Media"/>
+                <xs:element ref="Description"/>
+                <xs:element ref="Created"/>
+                <xs:element ref="Display"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Define the root Artworks element. Must contain one or more Artwork elements. -->
+    <xs:element name="Artworks">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="Artwork" minOccurs="1" maxOccurs="unbounded"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+</xs:schema>
